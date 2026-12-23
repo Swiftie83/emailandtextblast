@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swift Equity Solutions — Outreach Template Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        swift: {
+                            blue: '#1E40AF',
+                            blueLight: '#EFF6FF',
+                            emerald: '#059669',
+                            emeraldLight: '#ECFDF5',
+                            gold: '#D97706',
+                            goldLight: '#FFFBEB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Highlighted variable pills inside editable/rendered preview */
+        .var-pill {
+            background-color: #FEF3C7;
+            color: #92400E;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-weight: 600;
+            border: 1px solid #FDE68A;
+        }
+        .var-pill-empty {
+            background-color: #EFF6FF;
+            color: #1D4ED8;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-weight: 600;
+            border: 1px dashed #93C5FD;
+        }
+        /* Toast animation */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-enter {
+            animation: slideUp 0.2s ease-out forwards;
+        }
+        /* Smooth hide scrollbar for pills on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body > header { background:#0a2a7a; border-bottom:5px solid #f5b800; }
+        body > header h1 { color:#fff; font-family:'Barlow Condensed',Inter,sans-serif; font-style:italic; font-size:1.75rem; text-transform:uppercase; }
+        body > header h1 span { color:#ffc61a; }
+        body > header p { color:#dbe6ff; }
+        main h2 { font-family:'Barlow Condensed',Inter,sans-serif; font-size:1.3rem; text-transform:uppercase; }
+        #smsList > div, #emailList > div { border-color:#cbd5e1; border-top:3px solid #f5b800; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Brand Header -->
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-800 to-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
+                    SE
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+                        Swift Equity Solutions <span class="text-amber-600 font-semibold">— Outreach Template Hub</span>
+                    </h1>
+                    <p class="text-xs text-slate-500">Wilkens B. Branche &bull; swiftequitysolutions@gmail.com &bull; (813) 544-2906</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="clearInputsBtn" class="text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors">
+                    Clear Fields
+                </button>
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Live Sync Active
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Input Bar -->
+    <section class="lg:sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <!-- Seller Name -->
+                <div>
+                    <label for="sellerName" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Seller Name</label>
+                    <div class="relative">
+                        <input id="sellerName" type="text" placeholder="e.g., John"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Property Address -->
+                <div>
+                    <label for="propertyAddress" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Property Address</label>
+                    <div class="relative">
+                        <input id="propertyAddress" type="text" placeholder="e.g., 123 Main St, Detroit, MI"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Offer Amount / Price -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="offerAmount" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Offer Amount (Optional)</label>
+                        <label class="inline-flex items-center gap-1 cursor-pointer text-[11px] text-slate-500">
+                            <input id="includeOfferToggle" type="checkbox" checked class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                            Include
+                        </label>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">$</span>
+                        <input id="offerAmount" type="text" inputmode="numeric" placeholder="e.g., 125,000"
+                            class="w-full rounded-lg border border-slate-300 bg-white pl-7 pr-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Additional Note / Custom Detail -->
+                <div>
+                    <label for="customNote" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Additional Note / Detail</label>
+                    <input id="customNote" type="text" placeholder="e.g., closing in 30 days, as-is"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none transition">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3"><div><label for="sellerPhone" class="block text-xs font-semibold text-slate-600 mb-1">Seller phone (for Open in Messages)</label><input id="sellerPhone" type="tel" placeholder="e.g., (717) 555-0123" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></div><div><label for="sellerEmail" class="block text-xs font-semibold text-slate-600 mb-1">Seller email (for Open in Mail)</label><input id="sellerEmail" type="email" placeholder="e.g., seller@example.com" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></div></div>
+
+            <!-- Motivation Selector Pills & View Switcher -->
+            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+                <!-- Category Tabs -->
+                <div id="motivationTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- View Toggle -->
+                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg self-start md:self-auto shrink-0">
+                    <button data-view="both" class="view-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-blue-800 shadow-sm transition">Both</button>
+                    <button data-view="sms" class="view-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">SMS Only</button>
+                    <button data-view="email" class="view-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Email Only</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Template Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <!-- Helper Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs text-slate-500">
+            <div class="flex items-center gap-3 flex-wrap">
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="var-pill text-[11px]">Filled Field</span> Auto-replaced & highlighted
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="var-pill-empty text-[11px]">[Placeholder]</span> Fallback when empty
+                </span>
+            </div>
+            <span class="text-slate-400">Tip: Click &ldquo;Edit&rdquo; on any card to customize before copying.</span>
+        </div>
+
+        <!-- Side-by-Side Columns -->
+        <div id="templatesContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- SMS Column -->
+            <div id="smsColumn" class="lg:col-span-5 flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs">💬</span>
+                        SMS / Text Templates
+                    </h2>
+                    <span id="smsCount" class="text-[11px] font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">3 variations</span>
+                </div>
+                <div id="smsList" class="flex flex-col gap-4"></div>
+            </div>
+
+            <!-- Email Column -->
+            <div id="emailColumn" class="lg:col-span-7 flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-md bg-blue-100 text-blue-800 flex items-center justify-center text-xs">✉️</span>
+                        Email Templates
+                    </h2>
+                    <span id="emailCount" class="text-[11px] font-semibold bg-blue-50 text-blue-800 px-2 py-0.5 rounded-full border border-blue-200">3 variations</span>
+                </div>
+                <div id="emailList" class="flex flex-col gap-4"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span>&copy; Swift Equity Solutions LLC &bull; All rights reserved</span>
+            <span>Offer defaults: Our purchase contract &bull; Preferred title company &bull; Close within 30 days</span>
+        </div>
+    </footer>
+
+    <!-- Copy Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div class="toast-enter bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-slate-700">
+            <span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs">✓</span>
+            <span id="toastMessage">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <script>
+        // Exact required signatures
+        const EMAIL_SIGNATURE = `Best regards,
+Wilkens B. Branche
+Real Estate Investor
+Swift Equity Solutions LLC
+📧 swiftequitysolutions@gmail.com
+📞 (813) 544-2906`;
+
+        const SMS_SIGNOFF = `— Wilkens, Swift Equity Solutions LLC (813) 544-2906`;
+
+        // Motivation categories & templates
+        const CATEGORIES = [
+            { id: 'tired_landlord', label: 'Tired Landlord', emoji: '🔑' },
+            { id: 'tax_lien', label: 'Tax Lien / Delinquent', emoji: '📄' },
+            { id: 'pre_foreclosure', label: 'Pre-Foreclosure', emoji: '⚠️' },
+            { id: 'expired', label: 'Expired Listing', emoji: '📉' },
+            { id: 'vacant_cant_rent', label: "Vacant / Can't Rent", emoji: '🏚️' },
+            { id: 'general_cash', label: 'General / Cash Offer', emoji: '💰' }
+        ];
+
+        const TEMPLATES = {
+            tired_landlord: {
+                sms: [
+                    {
+                        id: 'tl_sms_1',
+                        title: 'First Touch',
+                        tag: 'Friendly',
+                        body: `Hi {{NAME}}, this is Wilkens with Swift Equity Solutions. I'm reaching out about your rental property at {{ADDRESS}}. Being a landlord can get exhausting—if you've ever thought about selling as-is without dealing with tenants or repairs, I'd love to chat. {{NOTE_SENTENCE}}\n\n${SMS_SIGNOFF}`
+                    },
+                    {
+                        id: 'tl_sms_2',
+                        title: 'Soft Follow-Up',
+                        tag: 'Low Pressure',
+                        body: `Hey {{NAME}}, just circling back on {{ADDRESS}}. No rush at all—just wanted to let you know we're still buying in the area and can take over the headache with a smooth, 30-day closing. Open to a quick call?\n\n${SMS_SIGNOFF}`
+                    },
+                    {
+                        id: 'tl_sms_3',
+                        title: 'Offer Follow-Up',
+                        tag: 'Direct Offer',
+                        body: `Hi {{NAME}}, following up on {{ADDRESS}}. We'd be comfortable around {{OFFER_SMS}} as-is, using our purchase contract and preferred title company to close within 30 days. Let me know if that number works to start a conversation!\n\n${SMS_SIGNOFF}`
+                    }
+                ],
+                email: [
+                    {
+                        id: 'tl_em_1',
+                        title: 'Initial Outreach',
+                        tag: 'Warm',
+                        subject: `Question about your rental at {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+I hope you're doing well. My name is Wilkens B. Branche with Swift Equity Solutions LLC, and I'm reaching out directly regarding your property at {{ADDRESS}}.
+
+Managing rentals—between maintenance calls, turnover, and rising expenses—can take a lot of time and energy. We work directly with landlords who are ready to simplify things and sell their property as-is, with no commissions, no repairs required, and no need to list it on the market.
+
+{{NOTE_BLOCK}}Would you be open to a brief 5-minute call this week to see if a direct sale makes sense for you?
+
+${EMAIL_SIGNATURE}`
+                    },
+                    {
+                        id: 'tl_em_2',
+                        title: 'Offer Submission (Cash / Creative)',
+                        tag: 'Offer Terms',
+                        subject: `Purchase offer for {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+Thank you for letting us take a look at {{ADDRESS}}. We're serious buyers and would love to help you step away from the property cleanly and stress-free.
+
+Based on current market conditions, we would like to present a starting offer of {{OFFER_EMAIL}} as-is.
+
+Here is how we keep the process simple:
+• We use our own straightforward purchase contract.
+• We handle closing through our preferred title company.
+• We can close within 30 days (or on a timeline that fits you best).
+
+If you prefer steady monthly income without the landlord headaches, we are also happy to structure a seller-financing option with Principal-Only payments. {{NOTE_BLOCK}}
+
+Please reply to this email or call me directly at (813) 544-2906 to discuss.
+
+${EMAIL_SIGNATURE}`
+                    },
+                    {
+                        id: 'tl_em_3',
+                        title: 'Follow-Up',
+                        tag: 'Gentle Nudge',
+                        subject: `Still interested in {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+I wanted to send a quick follow-up regarding {{ADDRESS}}. I know life gets busy, especially when juggling rental properties.
+
+Our offer to purchase the property as-is—using our purchase contract and preferred title company with a closing within 30 days—still stands whenever the timing is right for you. {{NOTE_BLOCK}}
+
+Feel free to reply here or text/call me anytime if you'd like to talk options.
+
+${EMAIL_SIGNATURE}`
+                    }
+                ]
+            },
+
+            tax_lien: {
+                sms: [
+                    {
+                        id: 'tax_sms_1',
+                        title: 'First Touch',
+                        tag: 'Helpful',
+                        body: `Hi {{NAME}}, this is Wilkens with Swift Equity Solutions. I'm reaching out about {{ADDRESS}}. I know back taxes and county notices can get stressful fast—if you'd like to explore selling as-is so those taxes are handled at closing, I'd be glad to help. {{NOTE_SENTENCE}}\n\n${SMS_SIGNOFF}`
+                    },
+                    {
+                        id: 'tax_sms_2',
+                        title: 'Soft Follow-Up',
+                        tag: 'Supportive',
+                        body: `Hey {{NAME}}, checking back in about {{ADDRESS}}. No pressure—just reminding you we can pay off delinquent taxes through our preferred title company at closing and close within 30 days. Let me know if you want numbers!\n\n${SMS_SIGNOFF}`
+                    },
+                    {
+                        id: 'tax_sms_3',
+                        title: 'Offer Follow-Up',
+                        tag: 'Direct Offer',
+                        body: `Hi {{NAME}}, on {{ADDRESS}} we can look at {{OFFER_SMS}} as-is and handle the past-due taxes right at closing through our title company (closing within 30 days on our contract). Worth a quick chat?\n\n${SMS_SIGNOFF}`
+                    }
+                ],
+                email: [
+                    {
+                        id: 'tax_em_1',
+                        title: 'Initial Outreach',
+                        tag: 'Discreet',
+                        subject: `Options for {{ADDRESS}} regarding upcoming taxes`,
+                        body: `Hi {{NAME}},
+
+I'm reaching out respectfully regarding your property at {{ADDRESS}}. Public records indicate there may be delinquent taxes or a lien attached to the property, and I know how quickly penalties and county deadlines can pile up.
+
+At Swift Equity Solutions LLC, we work directly with homeowners to resolve these situations before they get out of hand. If you'd prefer to sell and walk away with cash instead of paying the balance out of pocket, we can purchase the property as-is and pay off the taxes directly at closing.
+
+{{NOTE_BLOCK}}Would you be open to a confidential, no-obligation conversation about your options?
+
+${EMAIL_SIGNATURE}`
+                    },
+                    {
+                        id: 'tax_em_2',
+                        title: 'Offer Submission',
+                        tag: 'Offer Terms',
+                        subject: `As-is offer for {{ADDRESS}} (taxes handled at closing)`,
+                        body: `Hi {{NAME}},
+
+Following up on {{ADDRESS}}, we would like to present a clean, as-is offer of {{OFFER_EMAIL}}.
+
+To make this as smooth as possible for you:
+• We use our own straightforward purchase contract.
+• All past-due taxes and liens are resolved directly through our preferred title company at closing.
+• We can close within 30 days to stay ahead of any deadlines.
+
+We also offer flexible structures, including Principal-Only payments if a creative exit makes more sense for your situation. {{NOTE_BLOCK}}
+
+Let me know if you'd like me to send over the simple agreement or jump on a quick call.
+
+${EMAIL_SIGNATURE}`
+                    },
+                    {
+                        id: 'tax_em_3',
+                        title: 'Follow-Up',
+                        tag: 'Check-In',
+                        subject: `Checking in on {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+Just checking in to make sure everything is okay with {{ADDRESS}}. If you've already taken care of the taxes, that's great news!
+
+If you're still looking for a fast, straightforward exit, we are ready to move forward using our purchase contract and preferred title company to close within 30 days. {{NOTE_BLOCK}}
+
+Reach out anytime—I'm happy to help.
+
+${EMAIL_SIGNATURE}`
+                    }
+                ]
+            },
+
+            pre_foreclosure: {
+                sms: [
+                    {
+                        id: 'pf_sms_1',
+                        title: 'First Touch',
+                        tag: 'Respectful',
+                        body: `Hi {{NAME}}, this is Wilkens with Swift Equity Solutions. I'm reaching out privately about {{ADDRESS}}. If you're looking for options to get ahead of the bank and protect your credit, we buy as-is and can close quickly. Happy to chat with zero pressure. {{NOTE_SENTENCE}}\n\n${SMS_SIGNOFF}`
+                    },
+                    {
+                        id: 'pf_sms_2',
+                        title: 'Soft Follow-Up',
+                        tag: 'Urgency-Aware',
+                        body: `Hey {{NAME}}, just following up on {{ADDRESS}}. Time goes fast when dealing with lenders—we can close within 30 days using our preferred title company so you can move forward cleanly. Let me know if you'd like to talk.\n\n${SMS_SIGNOFF}`
+                    },
+                    {
+                        id: 'pf_sms_3',
+                        title: 'Offer Follow-Up',
+                        tag: 'Direct Offer',
+                        body: `Hi {{NAME}}, for {{ADDRESS}} we'd be ready to look at {{OFFER_SMS}} as-is, using our purchase contract and title company, closing within 30 days. Can we hop on a 5-min call to see if that helps you out?\n\n${SMS_SIGNOFF}`
+                    }
+                ],
+                email: [
+                    {
+                        id: 'pf_em_1',
+                        title: 'Initial Outreach',
+                        tag: 'Private & Helpful',
+                        subject: `Private inquiry regarding {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+I'm reaching out privately regarding your property at {{ADDRESS}}. Falling behind on payments or dealing with a notice from the lender is stressful, and I want you to know you still have options.
+
+At Swift Equity Solutions LLC, we help homeowners resolve pre-foreclosure situations with dignity and speed. Whether it's a direct cash sale or taking over the payments creatively, our goal is to help you avoid foreclosure on your record and move forward with peace of mind.
+
+{{NOTE_BLOCK}}Please feel free to reply or call me directly at (813) 544-2906 for a completely confidential conversation.
+
+${EMAIL_SIGNATURE}`
+                    },
+                    {
+                        id: 'pf_em_2',
+                        title: 'Offer Submission',
+                        tag: 'Offer Terms',
+                        subject: `Fast closing offer for {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+Thank you for speaking with me about {{ADDRESS}}. Because timing matters here, we've prepared a straightforward offer of {{OFFER_EMAIL}} as-is.
+
+Our closing terms:
+• We use our own purchase contract (no hidden fees or agent commissions).
+• We close through our preferred title company, which pays off the lender balance directly.
+• We close within 30 days so we stay ahead of any lender deadlines.
+
+If there's very little equity left, we can also discuss creative solutions such as Principal-Only payments. {{NOTE_BLOCK}}
+
+Let's connect today so we can keep things moving smoothly for you.
+
+${EMAIL_SIGNATURE}`
+                    },
+                    {
+                        id: 'pf_em_3',
+                        title: 'Follow-Up',
+                        tag: 'Reminder',
+                        subject: `Still here to help with {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+I know how overwhelming things can feel when deadlines are approaching, so I just wanted to remind you that I'm here if you need a reliable buyer for {{ADDRESS}}.
+
+We can step in immediately using our purchase contract and preferred title company to close within 30 days. {{NOTE_BLOCK}}
+
+Don't hesitate to reach out anytime.
+
+${EMAIL_SIGNATURE}`
+                    }
+                ]
+            },
+
+            expired: {
+                sms: [
+                    {
+                        id: 'ex_sms_1',
+                        title: 'First Touch',
+                        tag: 'Fresh Angle',
+                        body: `Hi {{NAME}}, this is Wilkens with Swift Equity Solutions. I saw that {{ADDRESS}} recently came off the market. If you're tired of showings and still open to selling, I'd love to make a simple direct offer without agent fees. {{NOTE_SENTENCE}}\n\n${SMS_SIGNOFF}`
+                    },
+                    {
+                        id: 'ex_sms_2',
+                        title: 'Soft Follow-Up',
+                        tag: 'No Hassle',
+                        body: `Hey {{NAME}}, following up on {{ADDRESS}}. No open houses, no repairs, no commissions—just a clean closing within 30 days through our title company. Are you still looking to sell?\n\n${SMS_SIGNOFF}`
+                    },
+                    {
+                        id: 'ex_sms_3',
+                        title: 'Offer Follow-Up',
+                        tag: 'Direct Offer',
+                        body: `Hi {{NAME}}, circling back on {{ADDRESS}}. We'd be interested around {{OFFER_SMS}} as-is, using our purchase contract and preferred title company to close within 30 days. Open to chatting?\n\n${SMS_SIGNOFF}`
+                    }
+                ],
+                email: [
+                    {
+                        id: 'ex_em_1',
+                        title: 'Initial Outreach',
+                        tag: 'Direct Buyer',
+                        subject: `Still looking to sell {{ADDRESS}}?`,
+                        body: `Hi {{NAME}},
+
+I noticed that the listing for your property at {{ADDRESS}} recently expired. I know how frustrating it can be to go through the prep work, showings, and waiting—only to be back at square one.
+
+I'm not a real estate agent looking to re-list your home. I'm a direct buyer with Swift Equity Solutions LLC. We buy properties as-is with no agent commissions, no repair requests, and no endless showings.
+
+{{NOTE_BLOCK}}If you're still interested in selling, would you be open to hearing what a direct offer would look like?
+
+${EMAIL_SIGNATURE}`
+                    },
+                    {
+                        id: 'ex_em_2',
+                        title: 'Offer Submission',
+                        tag: 'Offer Terms',
+                        subject: `Direct off-market offer for {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+Based on our review of {{ADDRESS}}, I'd like to submit a clean, off-market offer of {{OFFER_EMAIL}} as-is.
+
+Here's what you can expect working with us:
+• We use our own simple purchase contract.
+• Closing is handled by our preferred title company.
+• We close within 30 days—with zero agent commissions.
+
+If you're open to creative terms to get closer to your asking price, we can also structure a seller-financing agreement with Principal-Only payments. {{NOTE_BLOCK}}
+
+Let me know your thoughts or give me a call at (813) 544-2906.
+
+${EMAIL_SIGNATURE}`
+                    },
+                    {
+                        id: 'ex_em_3',
+                        title: 'Follow-Up',
+                        tag: 'Quick Check',
+                        subject: `Quick follow-up on {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+Just checking back in on {{ADDRESS}} to see if you decided to take a break from selling or if you'd still consider a straightforward offer.
+
+Our team is ready to close within 30 days using our purchase contract and preferred title company whenever you're ready. {{NOTE_BLOCK}}
+
+Hope to hear from you soon!
+
+${EMAIL_SIGNATURE}`
+                    }
+                ]
+            },
+
+            vacant_cant_rent: {
+                sms: [
+                    {
+                        id: 'vac_sms_1',
+                        title: 'First Touch',
+                        tag: 'Problem Solver',
+                        body: `Hi {{NAME}}, this is Wilkens with Swift Equity Solutions. I saw {{ADDRESS}} has been sitting vacant / waiting for a tenant. Empty houses get expensive fast—if you'd rather sell as-is than keep paying holding costs, I'd love to chat. {{NOTE_SENTENCE}}\n\n${SMS_SIGNOFF}`
+                    },
+                    {
+                        id: 'vac_sms_2',
+                        title: 'Soft Follow-Up',
+                        tag: 'Relatable',
+                        body: `Hey {{NAME}}, just checking in on {{ADDRESS}}. Any luck getting it rented? If it's still sitting empty and you're tired of covering taxes, insurance, and utilities, we can buy it as-is and close within 30 days.\n\n${SMS_SIGNOFF}`
+                    },
+                    {
+                        id: 'vac_sms_3',
+                        title: 'Offer Follow-Up',
+                        tag: 'Direct Offer',
+                        body: `Hi {{NAME}}, on {{ADDRESS}} we'd be glad to offer around {{OFFER_SMS}} as-is so you can stop bleeding holding costs—our contract, our preferred title company, close within 30 days. Let me know what you think!\n\n${SMS_SIGNOFF}`
+                    }
+                ],
+                email: [
+                    {
+                        id: 'vac_em_1',
+                        title: 'Initial Outreach',
+                        tag: 'Empathy',
+                        subject: `Quick question about your vacant property at {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+I hope you're doing well. I noticed that {{ADDRESS}} has been listed for rent / sitting vacant without a tenant moving in yet.
+
+As an investor myself, I know how draining it is to keep paying the mortgage, taxes, insurance, and utilities on a property that isn't producing income—especially when the rental market slows down.
+
+If you're getting tired of waiting for the right tenant, Swift Equity Solutions LLC would love to make you a fair, as-is offer so you can stop the monthly holding costs and move on cleanly.
+
+{{NOTE_BLOCK}}Would you be open to a quick chat about selling it?
+
+${EMAIL_SIGNATURE}`
+                    },
+                    {
+                        id: 'vac_em_2',
+                        title: 'Offer Submission',
+                        tag: 'Offer Terms',
+                        subject: `As-is purchase offer for {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+To help you take {{ADDRESS}} off your plate before another month of vacancy costs hits, we'd like to present an offer of {{OFFER_EMAIL}} as-is.
+
+Our simple closing process:
+• We use our own straightforward purchase contract.
+• We handle everything through our preferred title company.
+• We close within 30 days—no repairs, cleaning, or tenant screening needed.
+
+We're also happy to explore a seller-financing option with Principal-Only payments if you'd prefer predictable monthly cash flow without managing the property. {{NOTE_BLOCK}}
+
+Reply here or call me at (813) 544-2906 to discuss!
+
+${EMAIL_SIGNATURE}`
+                    },
+                    {
+                        id: 'vac_em_3',
+                        title: 'Follow-Up',
+                        tag: 'Soft Touch',
+                        subject: `Any luck renting {{ADDRESS}}?`,
+                        body: `Hi {{NAME}},
+
+Just checking back in to see if you've had any luck placing a tenant at {{ADDRESS}}.
+
+If it's still vacant and you're ready to sell instead of holding onto it another month, we can get started right away using our purchase contract and preferred title company to close within 30 days. {{NOTE_BLOCK}}
+
+Feel free to reach out anytime.
+
+${EMAIL_SIGNATURE}`
+                    }
+                ]
+            },
+
+            general_cash: {
+                sms: [
+                    {
+                        id: 'gen_sms_1',
+                        title: 'First Touch',
+                        tag: 'Classic',
+                        body: `Hi {{NAME}}, this is Wilkens with Swift Equity Solutions. I'm a local investor interested in your property at {{ADDRESS}}. Have you considered selling for a fair cash offer as-is? {{NOTE_SENTENCE}}\n\n${SMS_SIGNOFF}`
+                    },
+                    {
+                        id: 'gen_sms_2',
+                        title: 'Soft Follow-Up',
+                        tag: 'Simple',
+                        body: `Hey {{NAME}}, just following up on my text about {{ADDRESS}}. No rush—if selling directly without agents, fees, or repairs ever sounds appealing, keep my number handy!\n\n${SMS_SIGNOFF}`
+                    },
+                    {
+                        id: 'gen_sms_3',
+                        title: 'Offer Follow-Up',
+                        tag: 'Direct Offer',
+                        body: `Hi {{NAME}}, following up on {{ADDRESS}}. We'd be comfortable around {{OFFER_SMS}} as-is, using our purchase contract and preferred title company to close within 30 days. Does that sound worth discussing?\n\n${SMS_SIGNOFF}`
+                    }
+                ],
+                email: [
+                    {
+                        id: 'gen_em_1',
+                        title: 'Initial Outreach',
+                        tag: 'Off-Market',
+                        subject: `Interest in purchasing {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+My name is Wilkens B. Branche with Swift Equity Solutions LLC. I'm reaching out directly because we are actively buying properties in your area and are very interested in {{ADDRESS}}.
+
+We buy properties directly from owners—as-is, with no real estate commissions, no repair costs, and no hassle of preparing the home for showings.
+
+{{NOTE_BLOCK}}Even if you aren't sure about selling right now, would you be open to receiving a no-obligation offer just to see what we could do?
+
+${EMAIL_SIGNATURE}`
+                    },
+                    {
+                        id: 'gen_em_2',
+                        title: 'Offer Submission',
+                        tag: 'Offer Terms',
+                        subject: `Cash / Terms offer for {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+Thank you for considering Swift Equity Solutions LLC for {{ADDRESS}}. Based on our evaluation, we are pleased to submit an offer of {{OFFER_EMAIL}} as-is.
+
+Key terms of our offer:
+• We use our own straightforward purchase contract.
+• Closing is completed through our preferred title company.
+• We close within 30 days (or on a schedule that works best for you).
+
+Additionally, if you prefer spreading out your payout for tax or income reasons, we offer a flexible option with Principal-Only payments. {{NOTE_BLOCK}}
+
+Please let me know if you have any questions or would like to move forward.
+
+${EMAIL_SIGNATURE}`
+                    },
+                    {
+                        id: 'gen_em_3',
+                        title: 'Follow-Up',
+                        tag: 'Friendly Check',
+                        subject: `Following up on our offer for {{ADDRESS}}`,
+                        body: `Hi {{NAME}},
+
+Just checking in on my previous email regarding {{ADDRESS}}. Our offer to buy as-is—using our purchase contract and preferred title company with a closing within 30 days—is still on the table. {{NOTE_BLOCK}}
+
+Whenever you have a minute, reply here or give me a call at (813) 544-2906.
+
+${EMAIL_SIGNATURE}`
+                    }
+                ]
+            }
+        };
+
+        // App State
+        let activeCategory = 'tired_landlord';
+        let activeView = 'both';
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem('swiftHubEdits')) || {}; } catch (e) {}
+        const customEdits = saved;
+        function saveEdits() {
+            try { localStorage.setItem('swiftHubEdits', JSON.stringify(customEdits)); }
+            catch (e) { showToast('This browser could not save your edit'); }
+        }
+        // Store user edits per template ID: { [id]: { subject?, body } }
+        const editingState = {}; // Store whether a card is in edit mode
+
+        // DOM Refs
+        const sellerNameInput = document.getElementById('sellerName');
+        const propertyAddressInput = document.getElementById('propertyAddress');
+        const offerAmountInput = document.getElementById('offerAmount');
+        const includeOfferToggle = document.getElementById('includeOfferToggle');
+        const customNoteInput = document.getElementById('customNote');
+        const motivationTabsEl = document.getElementById('motivationTabs');
+        const smsListEl = document.getElementById('smsList');
+        const emailListEl = document.getElementById('emailList');
+        const smsColumn = document.getElementById('smsColumn');
+        const emailColumn = document.getElementById('emailColumn');
+        const clearInputsBtn = document.getElementById('clearInputsBtn');
+        const toastEl = document.getElementById('toast');
+        const toastMessageEl = document.getElementById('toastMessage');
+
+        // Currency formatter for offer input
+        function formatCurrencyInput(value) {
+            const digits = value.replace(/[^0-9]/g, '');
+            if (!digits) return '';
+            return Number(digits).toLocaleString('en-US');
+        }
+
+        offerAmountInput.addEventListener('input', (e) => {
+            const formatted = formatCurrencyInput(e.target.value);
+            e.target.value = formatted;
+            renderTemplates();
+        });
+
+        [sellerNameInput, propertyAddressInput, customNoteInput].forEach(el => {
+            el.addEventListener('input', renderTemplates);
+        });
+        includeOfferToggle.addEventListener('change', renderTemplates);
+
+        clearInputsBtn.addEventListener('click', () => {
+            sellerNameInput.value = '';
+            propertyAddressInput.value = '';
+            offerAmountInput.value = '';
+            customNoteInput.value = '';
+            document.getElementById('sellerPhone').value = '';
+            document.getElementById('sellerEmail').value = '';
+            includeOfferToggle.checked = true;
+            renderTemplates();
+            showToast('All fields cleared');
+        });
+
+        // View Toggle
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeView = btn.dataset.view;
+                document.querySelectorAll('.view-btn').forEach(b => {
+                    b.classList.remove('bg-white', 'text-blue-800', 'shadow-sm');
+                    b.classList.add('text-slate-600');
+                });
+                btn.classList.add('bg-white', 'text-blue-800', 'shadow-sm');
+                btn.classList.remove('text-slate-600');
+
+                if (activeView === 'both') {
+                    smsColumn.classList.remove('hidden', 'lg:col-span-12');
+                    smsColumn.classList.add('lg:col-span-5');
+                    emailColumn.classList.remove('hidden', 'lg:col-span-12');
+                    emailColumn.classList.add('lg:col-span-7');
+                } else if (activeView === 'sms') {
+                    smsColumn.classList.remove('hidden', 'lg:col-span-5');
+                    smsColumn.classList.add('lg:col-span-12');
+                    emailColumn.classList.add('hidden');
+                } else {
+                    emailColumn.classList.remove('hidden', 'lg:col-span-7');
+                    emailColumn.classList.add('lg:col-span-12');
+                    smsColumn.classList.add('hidden');
+                }
+            });
+        });
+
+        // Escape HTML safely for preview highlighting
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Get variable values
+        function getVars() {
+            const rawName = sellerNameInput.value.trim();
+            const rawAddr = propertyAddressInput.value.trim();
+            const rawOffer = offerAmountInput.value.trim();
+            const useOffer = includeOfferToggle.checked && rawOffer.length > 0;
+            const rawNote = customNoteInput.value.trim();
+
+            return {
+                name: { value: rawName || 'there', filled: !!rawName, fallback: '[Seller Name]' },
+                address: { value: rawAddr || 'your property', filled: !!rawAddr, fallback: '[Property Address]' },
+                offerSms: {
+                    value: useOffer ? `$${rawOffer}` : 'a fair cash price',
+                    filled: useOffer
+                },
+                offerEmail: {
+                    value: useOffer ? `$${rawOffer}` : 'a fair, competitive cash offer',
+                    filled: useOffer
+                },
+                noteSentence: {
+                    value: rawNote ? rawNote : '',
+                    filled: !!rawNote
+                },
+                noteBlock: {
+                    value: rawNote ? `${rawNote} ` : '',
+                    filled: !!rawNote
+                }
+            };
+        }
+
+        // Replace placeholders for plain text (copying)
+        function hydratePlain(text) {
+            const v = getVars();
+            return text
+                .replace(/\{\{NAME\}\}/g, v.name.filled ? v.name.value : '[Seller Name]')
+                .replace(/\{\{ADDRESS\}\}/g, v.address.filled ? v.address.value : '[Property Address]')
+                .replace(/\{\{OFFER_SMS\}\}/g, v.offerSms.value)
+                .replace(/\{\{OFFER_EMAIL\}\}/g, v.offerEmail.value)
+                .replace(/\{\{NOTE_SENTENCE\}\}/g, v.noteSentence.filled ? v.noteSentence.value : '')
+                .replace(/\{\{NOTE_BLOCK\}\}/g, v.noteBlock.filled ? `${v.noteBlock.value}\n\n` : '')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+        }
+
+        // Replace placeholders with highlighted HTML pills for preview
+        function hydrateHtml(text) {
+            const v = getVars();
+            let html = escapeHtml(text);
+
+            const makePill = (val, filled) =>
+                `<span class="${filled ? 'var-pill' : 'var-pill-empty'}">${escapeHtml(val)}</span>`;
+
+            html = html
+                .replace(/\{\{NAME\}\}/g, makePill(v.name.filled ? v.name.value : '[Seller Name]', v.name.filled))
+                .replace(/\{\{ADDRESS\}\}/g, makePill(v.address.filled ? v.address.value : '[Property Address]', v.address.filled))
+                .replace(/\{\{OFFER_SMS\}\}/g, makePill(v.offerSms.value, v.offerSms.filled))
+                .replace(/\{\{OFFER_EMAIL\}\}/g, makePill(v.offerEmail.value, v.offerEmail.filled))
+                .replace(/\{\{NOTE_SENTENCE\}\}/g, v.noteSentence.filled ? makePill(v.noteSentence.value, true) : '')
+                .replace(/\{\{NOTE_BLOCK\}\}/g, v.noteBlock.filled ? `${makePill(v.noteBlock.value.trim(), true)}\n\n` : '');
+
+            // Clean up excessive blank lines
+            html = html.replace(/\n{3,}/g, '\n\n').trim();
+            return html.replace(/\n/g, '<br>');
+        }
+
+        // Copy helper using execCommand for iframe compatibility
+        function copyText(text, label = 'Copied to clipboard!') {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                showToast(document.execCommand('copy') ? label : 'Could not copy. Select the text and copy it by hand.');
+            } catch (err) {
+                showToast('Could not copy automatically');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            toastMessageEl.textContent = msg;
+            toastEl.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Render Motivation Tabs
+        function renderTabs() {
+            motivationTabsEl.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat.id === activeCategory;
+                return `
+                    <button
+                        data-cat="${cat.id}"
+                        class="cat-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+                            isActive
+                                ? 'bg-blue-800 text-white border-blue-800 shadow-sm'
+                                : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-blue-800 hover:bg-blue-50/50'
+                        }">
+                        <span>${cat.emoji}</span>
+                        <span>${cat.label}</span>
+                    </button>
+                `;
+            }).join('');
+
+            motivationTabsEl.querySelectorAll('.cat-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.dataset.cat;
+                    renderTabs();
+                    renderTemplates();
+                });
+            });
+        }
+
+        // Render SMS & Email Template Cards
+        function renderTemplates() {
+            const data = TEMPLATES[activeCategory];
+
+            // SMS Cards
+            smsListEl.innerHTML = data.sms.map(tpl => {
+                const edit = customEdits[tpl.id];
+                const rawBody = edit ? edit.body : tpl.body;
+                const isEditing = !!editingState[tpl.id];
+                const isModified = !!edit;
+
+                return `
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+                        <div class="px-4 py-2.5 bg-slate-50/80 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="font-semibold text-sm text-slate-900 truncate">${tpl.title}</span>
+                                <span class="text-[10px] font-semibold uppercase tracking-wide bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded">${tpl.tag}</span>
+                                ${isModified ? '<span class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Edited</span>' : ''}
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${isModified ? `<button data-reset="${tpl.id}" class="text-[11px] font-medium text-slate-500 hover:text-rose-600 px-2 py-1 rounded transition">Reset</button>` : ''}
+                                <button data-toggle-edit="${tpl.id}" class="text-[11px] font-medium text-slate-600 hover:text-blue-800 bg-white border border-slate-200 hover:border-blue-300 px-2 py-1 rounded-md transition">
+                                    ${isEditing ? 'Done' : 'Edit'}
+                                </button>
+                                <button data-send-sms="${tpl.id}" class="text-xs font-semibold text-slate-800 bg-amber-300 hover:bg-amber-400 px-3 py-1.5 rounded-lg">Open in Messages</button>
+                                <button data-copy-sms="${tpl.id}" class="inline-flex items-center gap-1 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-lg shadow-sm transition active:scale-95">
+                                    Copy SMS
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            ${isEditing
+                                ? `<textarea data-edit-body="${tpl.id}" rows="5" class="w-full rounded-lg border border-blue-300 bg-blue-50/20 p-2.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-200">${escapeHtml(rawBody)}</textarea>
+                                   <p class="text-[11px] text-slate-400 mt-1.5">Keep {{NAME}}, {{ADDRESS}}, {{OFFER_SMS}}, {{NOTE_SENTENCE}} for live sync.</p>`
+                                : `<div class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${hydrateHtml(rawBody)}</div><p class="text-xs text-slate-500 mt-2">${hydratePlain(rawBody).length} characters</p>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Email Cards
+            emailListEl.innerHTML = data.email.map(tpl => {
+                const edit = customEdits[tpl.id];
+                const rawSubject = edit && edit.subject !== undefined ? edit.subject : tpl.subject;
+                const rawBody = edit && edit.body !== undefined ? edit.body : tpl.body;
+                const isEditing = !!editingState[tpl.id];
+                const isModified = !!edit;
+
+                return `
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+                        <div class="px-4 py-2.5 bg-slate-50/80 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="font-semibold text-sm text-slate-900 truncate">${tpl.title}</span>
+                                <span class="text-[10px] font-semibold uppercase tracking-wide bg-blue-50 text-blue-800 border border-blue-200 px-1.5 py-0.5 rounded">${tpl.tag}</span>
+                                ${isModified ? '<span class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Edited</span>' : ''}
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${isModified ? `<button data-reset="${tpl.id}" class="text-[11px] font-medium text-slate-500 hover:text-rose-600 px-2 py-1 rounded transition">Reset</button>` : ''}
+                                <button data-toggle-edit="${tpl.id}" class="text-[11px] font-medium text-slate-600 hover:text-blue-800 bg-white border border-slate-200 hover:border-blue-300 px-2 py-1 rounded-md transition">
+                                    ${isEditing ? 'Done' : 'Edit'}
+                                </button>
+                                <button data-copy-subject="${tpl.id}" class="text-xs font-semibold text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1.5 rounded-lg transition active:scale-95">
+                                    Copy Subject
+                                </button>
+                                <button data-send-email="${tpl.id}" class="text-xs font-semibold text-slate-800 bg-amber-300 hover:bg-amber-400 px-3 py-1.5 rounded-lg">Open in Mail</button>
+                                <button data-copy-email="${tpl.id}" class="inline-flex items-center gap-1 text-xs font-semibold text-white bg-blue-800 hover:bg-blue-900 px-3 py-1.5 rounded-lg shadow-sm transition active:scale-95">
+                                    Copy Body
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 flex flex-col gap-3">
+                            <!-- Subject Line -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex items-center gap-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Subject:</span>
+                                ${isEditing
+                                    ? `<input data-edit-subject="${tpl.id}" type="text" value="${escapeHtml(rawSubject)}" class="w-full bg-white border border-blue-300 rounded px-2 py-1 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-200">`
+                                    : `<div class="text-sm font-medium text-slate-900 truncate">${hydrateHtml(rawSubject)}</div>`
+                                }
+                            </div>
+
+                            <!-- Email Body -->
+                            ${isEditing
+                                ? `<textarea data-edit-body="${tpl.id}" rows="10" class="w-full rounded-lg border border-blue-300 bg-blue-50/20 p-3 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-200">${escapeHtml(rawBody)}</textarea>
+                                   <p class="text-[11px] text-slate-400">Keep {{NAME}}, {{ADDRESS}}, {{OFFER_EMAIL}}, {{NOTE_BLOCK}} for live sync.</p>`
+                                : `<div class="text-sm text-slate-700 leading-relaxed">${hydrateHtml(rawBody)}</div>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            bindCardActions();
+        }
+
+        // Bind events on dynamically rendered cards
+        function bindCardActions() {
+            const allTemplates = [...TEMPLATES[activeCategory].sms, ...TEMPLATES[activeCategory].email];
+            const findTpl = id => allTemplates.find(t => t.id === id);
+
+            document.querySelectorAll('[data-copy-sms]').forEach(btn => {
+                btn.onclick = () => {
+                    const id = btn.dataset.copySms;
+                    const tpl = findTpl(id);
+                    const raw = customEdits[id]?.body ?? tpl.body;
+                    copyText(hydratePlain(raw), 'SMS copied to clipboard!');
+                };
+            });
+
+            document.querySelectorAll('[data-copy-subject]').forEach(btn => {
+                btn.onclick = () => {
+                    const id = btn.dataset.copySubject;
+                    const tpl = findTpl(id);
+                    const raw = customEdits[id]?.subject ?? tpl.subject;
+                    copyText(hydratePlain(raw), 'Subject line copied!');
+                };
+            });
+
+            document.querySelectorAll('[data-copy-email]').forEach(btn => {
+                btn.onclick = () => {
+                    const id = btn.dataset.copyEmail;
+                    const tpl = findTpl(id);
+                    const raw = customEdits[id]?.body ?? tpl.body;
+                    copyText(hydratePlain(raw), 'Email body copied!');
+                };
+            });
+
+            document.querySelectorAll('[data-toggle-edit]').forEach(btn => {
+                btn.onclick = () => {
+                    const id = btn.dataset.toggleEdit;
+                    editingState[id] = !editingState[id];
+                    renderTemplates();
+                };
+            });
+
+            document.querySelectorAll('[data-reset]').forEach(btn => {
+                btn.onclick = () => {
+                    const id = btn.dataset.reset;
+                    delete customEdits[id];
+                    saveEdits();
+                    editingState[id] = false;
+                    renderTemplates();
+                    showToast('Template reset to default');
+                };
+            });
+
+            document.querySelectorAll('[data-edit-body]').forEach(el => {
+                el.oninput = () => {
+                    const id = el.dataset.editBody;
+                    const tpl = findTpl(id);
+                    if (!customEdits[id]) {
+                        customEdits[id] = { body: tpl.body, ...(tpl.subject !== undefined ? { subject: tpl.subject } : {}) };
+                    }
+                    customEdits[id].body = el.value;
+                    saveEdits();
+                };
+            });
+
+            document.querySelectorAll('[data-edit-subject]').forEach(el => {
+                el.oninput = () => {
+                    const id = el.dataset.editSubject;
+                    const tpl = findTpl(id);
+                    if (!customEdits[id]) {
+                        customEdits[id] = { body: tpl.body, subject: tpl.subject };
+                    }
+                    customEdits[id].subject = el.value;
+                    saveEdits();
+                };
+            });
+        }
+
+        // First click warns about blank name/address; second click goes ahead
+        let armed = null;
+        document.addEventListener('click', e => {
+            const btn = e.target.closest('[data-copy-sms],[data-copy-email],[data-copy-subject],[data-send-sms],[data-send-email]');
+            if (!btn) return;
+            const d = btn.dataset;
+            const id = d.copySms || d.copyEmail || d.copySubject || d.sendSms || d.sendEmail;
+            const data = TEMPLATES[activeCategory];
+            const tpl = [...data.sms, ...data.email].find(t => t.id === id);
+            const body = customEdits[id]?.body ?? tpl.body;
+            const subject = customEdits[id]?.subject ?? tpl.subject ?? '';
+            const text = hydratePlain(d.copySubject ? subject : (d.sendEmail ? subject + '\n' + body : body));
+            const key = btn.outerHTML;
+            if (/\[(Seller Name|Property Address)\]/.test(text) && armed !== key) {
+                e.stopPropagation();
+                armed = key;
+                showToast('Name or address is blank. Click again to continue anyway.');
+                return;
+            }
+            armed = null;
+            const enc = t => encodeURIComponent(t.replace(/\n/g, '\r\n'));
+            if (d.sendSms) {
+                const phone = document.getElementById('sellerPhone').value.replace(/[^0-9+]/g, '');
+                location.href = `sms:${phone}?&body=${enc(hydratePlain(body))}`;
+            } else if (d.sendEmail) {
+                const to = encodeURIComponent(document.getElementById('sellerEmail').value.trim()).replace('%40', '@');
+                location.href = `mailto:${to}?subject=${enc(hydratePlain(subject))}&body=${enc(hydratePlain(body))}`;
+            }
+        }, true);
+
+        // Initialize
+        renderTabs();
+        renderTemplates();
+    </script>
+</body>
+</html>
