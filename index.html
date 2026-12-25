@@ -1,248 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Swift Equity Solutions — Outreach Template Hub</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        swift: {
-                            blue: '#1E40AF',
-                            blueLight: '#EFF6FF',
-                            emerald: '#059669',
-                            emeraldLight: '#ECFDF5',
-                            gold: '#D97706',
-                            goldLight: '#FFFBEB',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom subtle scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-        /* Highlighted variable pills inside editable/rendered preview */
-        .var-pill {
-            background-color: #FEF3C7;
-            color: #92400E;
-            padding: 1px 5px;
-            border-radius: 4px;
-            font-weight: 600;
-            border: 1px solid #FDE68A;
-        }
-        .var-pill-empty {
-            background-color: #EFF6FF;
-            color: #1D4ED8;
-            padding: 1px 5px;
-            border-radius: 4px;
-            font-weight: 600;
-            border: 1px dashed #93C5FD;
-        }
-        /* Toast animation */
-        @keyframes slideUp {
-            from { opacity: 0; transform: translate(-50%, 16px); }
-            to { opacity: 1; transform: translate(-50%, 0); }
-        }
-        .toast-enter {
-            animation: slideUp 0.2s ease-out forwards;
-        }
-        /* Smooth hide scrollbar for pills on mobile */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        body > header { background:#0a2a7a; border-bottom:5px solid #f5b800; }
-        body > header h1 { color:#fff; font-family:'Barlow Condensed',Inter,sans-serif; font-style:italic; font-size:1.75rem; text-transform:uppercase; }
-        body > header h1 span { color:#ffc61a; }
-        body > header p { color:#dbe6ff; }
-        main h2 { font-family:'Barlow Condensed',Inter,sans-serif; font-size:1.3rem; text-transform:uppercase; }
-        #smsList > div, #emailList > div { border-color:#cbd5e1; border-top:3px solid #f5b800; }
-    </style>
-</head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
-
-    <!-- Top Brand Header -->
-    <header class="bg-white border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-800 to-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
-                    SE
-                </div>
-                <div>
-                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
-                        Swift Equity Solutions <span class="text-amber-600 font-semibold">— Outreach Template Hub</span>
-                    </h1>
-                    <p class="text-xs text-slate-500">Wilkens B. Branche &bull; swiftequitysolutions@gmail.com &bull; (813) 544-2906</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-2">
-                <button id="clearInputsBtn" class="text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors">
-                    Clear Fields
-                </button>
-                <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Live Sync Active
-                </span>
-            </div>
-        </div>
-    </header>
-
-    <!-- Sticky Input Bar -->
-    <section class="lg:sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <!-- Seller Name -->
-                <div>
-                    <label for="sellerName" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Seller Name</label>
-                    <div class="relative">
-                        <input id="sellerName" type="text" placeholder="e.g., John"
-                            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition">
-                    </div>
-                </div>
-
-                <!-- Property Address -->
-                <div>
-                    <label for="propertyAddress" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Property Address</label>
-                    <div class="relative">
-                        <input id="propertyAddress" type="text" placeholder="e.g., 123 Main St, Detroit, MI"
-                            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition">
-                    </div>
-                </div>
-
-                <!-- Offer Amount / Price -->
-                <div>
-                    <div class="flex items-center justify-between mb-1">
-                        <label for="offerAmount" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Offer Amount (Optional)</label>
-                        <label class="inline-flex items-center gap-1 cursor-pointer text-[11px] text-slate-500">
-                            <input id="includeOfferToggle" type="checkbox" checked class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
-                            Include
-                        </label>
-                    </div>
-                    <div class="relative">
-                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">$</span>
-                        <input id="offerAmount" type="text" inputmode="numeric" placeholder="e.g., 125,000"
-                            class="w-full rounded-lg border border-slate-300 bg-white pl-7 pr-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none transition">
-                    </div>
-                </div>
-
-                <!-- Additional Note / Custom Detail -->
-                <div>
-                    <label for="customNote" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Additional Note / Detail</label>
-                    <input id="customNote" type="text" placeholder="e.g., closing in 30 days, as-is"
-                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none transition">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3"><div><label for="sellerPhone" class="block text-xs font-semibold text-slate-600 mb-1">Seller phone (for Open in Messages)</label><input id="sellerPhone" type="tel" placeholder="e.g., (717) 555-0123" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></div><div><label for="sellerEmail" class="block text-xs font-semibold text-slate-600 mb-1">Seller email (for Open in Mail)</label><input id="sellerEmail" type="email" placeholder="e.g., seller@example.com" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></div></div>
-
-            <!-- Motivation Selector Pills & View Switcher -->
-            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
-                <!-- Category Tabs -->
-                <div id="motivationTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                    <!-- Populated via JS -->
-                </div>
-
-                <!-- View Toggle -->
-                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg self-start md:self-auto shrink-0">
-                    <button data-view="both" class="view-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-blue-800 shadow-sm transition">Both</button>
-                    <button data-view="sms" class="view-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">SMS Only</button>
-                    <button data-view="email" class="view-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Email Only</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Template Grid -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
-        <!-- Helper Legend -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs text-slate-500">
-            <div class="flex items-center gap-3 flex-wrap">
-                <span class="inline-flex items-center gap-1.5">
-                    <span class="var-pill text-[11px]">Filled Field</span> Auto-replaced & highlighted
-                </span>
-                <span class="inline-flex items-center gap-1.5">
-                    <span class="var-pill-empty text-[11px]">[Placeholder]</span> Fallback when empty
-                </span>
-            </div>
-            <span class="text-slate-400">Tip: Click &ldquo;Edit&rdquo; on any card to customize before copying.</span>
-        </div>
-
-        <!-- Side-by-Side Columns -->
-        <div id="templatesContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- SMS Column -->
-            <div id="smsColumn" class="lg:col-span-5 flex flex-col gap-4">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs">💬</span>
-                        SMS / Text Templates
-                    </h2>
-                    <span id="smsCount" class="text-[11px] font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">3 variations</span>
-                </div>
-                <div id="smsList" class="flex flex-col gap-4"></div>
-            </div>
-
-            <!-- Email Column -->
-            <div id="emailColumn" class="lg:col-span-7 flex flex-col gap-4">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-md bg-blue-100 text-blue-800 flex items-center justify-center text-xs">✉️</span>
-                        Email Templates
-                    </h2>
-                    <span id="emailCount" class="text-[11px] font-semibold bg-blue-50 text-blue-800 px-2 py-0.5 rounded-full border border-blue-200">3 variations</span>
-                </div>
-                <div id="emailList" class="flex flex-col gap-4"></div>
-            </div>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-            <span>&copy; Swift Equity Solutions LLC &bull; All rights reserved</span>
-            <span>Offer defaults: Our purchase contract &bull; Preferred title company &bull; Close within 30 days</span>
-        </div>
-    </footer>
-
-    <!-- Copy Toast Notification -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
-        <div class="toast-enter bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-slate-700">
-            <span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs">✓</span>
-            <span id="toastMessage">Copied to clipboard!</span>
-        </div>
-    </div>
-
-    <script>
-        // Exact required signatures
-        const EMAIL_SIGNATURE = `Best regards,
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Swift Equity Solutions | Outreach Template Hub</title>
+<script src="https://cdn.tailwindcss.com"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2a7a'/%3E%3Cpath d='M9 35 33 12l22 20M14 42h24l12-12M16 51l18-17h17' fill='none' stroke='%23FFC61A' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#0a2a7a;--gold:#FFC61A;--green:#059669}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1e293b;background:radial-gradient(ellipse at 12% 0%,#dce9ff 0,transparent 44%),radial-gradient(ellipse at 90% 60%,#e5fbf2 0,transparent 48%),#f7f9fd;background-attachment:fixed}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.26;background-image:radial-gradient(#9db0c9 .7px,transparent .7px);background-size:19px 19px}button,input,textarea{font:inherit}button{cursor:pointer}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f5b800;outline-offset:2px}h1,h2,h3{font-family:'Barlow Condensed',sans-serif}header{position:relative;overflow:hidden;background:linear-gradient(115deg,#071d59,#0a2a7a 56%,#123e90);border-bottom:5px solid var(--gold);color:white}header:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 25%,#527bcb66,transparent 38%),linear-gradient(90deg,#ffffff08 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px);background-size:auto,32px 32px,32px 32px}.hero{position:relative;max-width:1320px;margin:auto;padding:30px 22px 42px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;animation:enter .55s both}.brand{display:flex;align-items:center;gap:17px}.logo{width:58px;height:58px;flex:none;filter:drop-shadow(0 5px 10px #0004);animation:pop .6s both}.eyebrow{color:#ffd45d;font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}.hero h1{font-size:clamp(31px,4vw,51px);line-height:1;margin:5px 0}.hero p{font-size:13px;color:#dce7ff;line-height:1.6;margin:0}.hero-side{text-align:right;font-size:12px;color:#dce7ff;line-height:1.9}.hero-side strong{display:block;color:#fff;font-size:14px}.clear{background:#ffffff16;color:white;border:1px solid #ffffff55;padding:9px 15px;border-radius:11px;margin-top:8px;font-weight:700}.clear:hover{background:#ffffff2c}.workspace{position:relative;top:auto;z-index:1;max-width:1320px;margin:-18px auto 0;padding:0 14px}.glass{background:#ffffffed;backdrop-filter:blur(18px);border:1px solid #ffffff;box-shadow:0 14px 45px #17366a1c,0 2px 8px #122d5512;border-radius:22px;padding:19px}.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field label,.field .label{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#64748b;margin-bottom:7px}.field input{width:100%;min-width:0;background:#f8fafc;border:1px solid #dce3ee;border-radius:12px;padding:11px 12px;font-size:13px;transition:.2s}.field input:focus{background:white;border-color:#3b82f6;outline:2px solid #bfdbfe}.money{position:relative}.money span{position:absolute;left:12px;top:11px;color:#64748b}.money input{padding-left:27px}.include{display:inline-flex!important;align-items:center;gap:5px;letter-spacing:0!important;text-transform:none!important;margin:0!important}.include input{width:auto}.labelrow{display:flex;justify-content:space-between;gap:5px}.lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #e2e8f0;margin-top:16px;padding-top:14px;flex-wrap:wrap}.tabs{display:flex;gap:7px;overflow:auto;max-width:100%;padding:2px 0 6px;scrollbar-width:thin}.tab{white-space:nowrap;border:1px solid #dce3ee;background:#fff;color:#475569;border-radius:999px;padding:10px 13px;font-size:12px;font-weight:700;transition:.2s}.tab:hover{border-color:#7998d0;background:#f0f5ff}.tab.active{background:linear-gradient(120deg,#0a2a7a,#1950ac);color:white;border-color:#0a2a7a;box-shadow:0 4px 12px #0a2a7a33}.views{display:flex;gap:3px;padding:4px;border-radius:13px;background:#edf2f8;flex:none}.view{border:0;background:transparent;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:800;color:#64748b}.view.active{background:white;color:#0a2a7a;box-shadow:0 2px 6px #102b4d20}main{max-width:1320px;margin:auto;padding:27px 18px 65px;position:relative}.legend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:11px;color:#64748b;margin:0 3px 23px}.var-pill,.var-pill-empty{display:inline;border-radius:6px;padding:2px 5px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}.var-pill{background:#fff1bd;color:#854d0e;border:1px solid #fbd46c}.var-pill-empty{background:#eaf2ff;color:#1d4ed8;border:1px dashed #93c5fd}.columns{display:grid;grid-template-columns:5fr 7fr;gap:22px;align-items:start}.column{min-width:0}.columnhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.columnhead h2{font-size:25px;text-transform:uppercase;color:#0f2454;margin:0}.count{font-size:11px;font-weight:800;color:#64748b;background:#fff;border:1px solid #e2e8f0;padding:5px 9px;border-radius:999px}.list{display:grid;gap:18px}.card{min-width:0;overflow:hidden;background:white;border:1px solid #dfe6f0;border-radius:20px;box-shadow:0 3px 8px #0a2a7a08,0 15px 35px #0a2a7a08;transition:transform .2s,box-shadow .2s;position:relative}.card:hover{transform:translateY(-3px);box-shadow:0 12px 35px #0a2a7a1b}.card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--green)}.card.email:before{background:#2563eb}.cardtop{padding:17px 18px 14px;border-bottom:1px solid #edf1f7;background:linear-gradient(120deg,#f9fcff,#fff)}.titleline{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:13px}.titleline strong{font-size:14px;color:#0f2454}.badge{font-size:10px;font-weight:800;padding:4px 7px;border-radius:7px;background:#e9f9f2;color:#047857}.email .badge{background:#eaf2ff;color:#1d4ed8}.edited{background:#fff3d0;color:#92400e}.actions{display:flex;gap:7px;flex-wrap:wrap}.action{border:1px solid #dce4ee;background:white;color:#334155;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:800;transition:.15s;white-space:normal}.action:hover{background:#f1f5f9}.action.gold{background:#ffedab;border-color:#ffda63;color:#713f12}.action.primary{background:#059669;color:white;border-color:#059669}.email .action.primary{background:#0a2a7a;border-color:#0a2a7a}.cardbody{padding:18px 20px;font-size:13px;line-height:1.8;color:#334155;overflow-wrap:anywhere}.preview{white-space:pre-wrap}.subject{background:#f1f6ff;border:1px solid #dbe7ff;border-radius:12px;padding:12px 14px;margin-bottom:15px;overflow-wrap:anywhere}.subject small{display:block;color:#55709e;font-size:10px;font-weight:800;letter-spacing:.13em;margin-bottom:4px}.subject .preview{font-weight:700;color:#142f65}.editor{width:100%;border:1px solid #b7c9e6;border-radius:11px;padding:12px;background:#f9fbff;font-size:13px;line-height:1.6;resize:vertical}.metrics{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:11px;color:#64748b}.segment{background:#ecfdf5;color:#047857;border-radius:999px;padding:4px 8px;font-weight:700}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:100;background:#10234b;color:white;border:1px solid #536c9e;padding:13px 20px;border-radius:999px;box-shadow:0 14px 30px #0004;font-size:13px;font-weight:700;max-width:calc(100vw - 28px);text-align:center}.hidden{display:none!important}footer{position:relative;text-align:center;padding:22px;font-size:11px;color:#64748b;border-top:1px solid #dce3ed}@keyframes enter{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}@media(max-width:1050px){.workspace{position:relative}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr 1fr}}@media(max-width:760px){.hero{padding:23px 17px 38px}.hero-side{text-align:left}.workspace{margin-top:-16px}.glass{padding:14px}.columns{grid-template-columns:1fr}.toolbar{display:block}.views{display:inline-flex;margin-top:9px}.legend{margin-top:4px}}@media(max-width:420px){.fields,.lower{grid-template-columns:1fr}.hero h1{font-size:31px}.logo{width:45px;height:45px}.cardtop,.cardbody{padding:15px}.action{flex:1 1 auto}.tab{padding:9px 11px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.clear-inline{background:#0a2a7a;border:1px solid #0a2a7a;color:#fff;margin:0;white-space:nowrap}.clear-inline:hover{background:#17469d}@media(max-width:760px){.toolbar{display:flex;flex-wrap:wrap}.toolbar .tabs{order:2;width:100%}.toolbar .views{order:3;margin-top:0}} 
+/* Theme and header adapted from the supplied index.html; no sticky scrolling. */
+body{background:#f8fafc;background-attachment:scroll;color:#1e293b}
+body:before{display:none}
+.classic-header{background:#0a2a7a;border-bottom:5px solid #f5b800;color:#fff;position:relative;overflow:visible}
+.classic-header:before{display:none}
+.classic-header-inner{max-width:1280px;margin:auto;padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.classic-brand{display:flex;align-items:center;gap:13px;min-width:0}
+.classic-logo{width:40px;height:40px;flex:none;border-radius:9px;background:linear-gradient(135deg,#1e40af,#059669);display:flex;align-items:center;justify-content:center;color:white;font-size:14px;font-weight:800;box-shadow:0 2px 6px #0002}
+.classic-brand h1{font-family:'Barlow Condensed',Inter,sans-serif;font-size:clamp(21px,3vw,29px);font-weight:800;font-style:italic;text-transform:uppercase;line-height:1.1;margin:0;color:#fff}
+.classic-brand h1 span{color:#ffc61a}.classic-brand p{margin:5px 0 0;font-size:11px;color:#dbe6ff}
+.classic-status{display:inline-flex;align-items:center;gap:7px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;white-space:nowrap}.classic-status i{width:7px;height:7px;background:#10b981;border-radius:50%}
+.workspace{position:relative!important;top:auto!important;z-index:1;margin:0 auto;padding:14px 14px 0}
+.glass{background:#fff;backdrop-filter:none;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 2px 8px #0f172a0c;padding:17px}
+.field input{background:#fff;border:1px solid #cbd5e1;border-radius:9px}.field label{color:#64748b}
+.tab{border-color:#e2e8f0}.tab.active{background:#1e40af;border-color:#1e40af;box-shadow:0 2px 5px #1e40af22}
+.card{border:1px solid #cbd5e1;border-top:3px solid #f5b800;border-radius:12px;box-shadow:0 1px 4px #0f172a10}
+.card:before{display:none}.card:hover{transform:none;box-shadow:0 4px 12px #0f172a16}
+.cardtop{background:#f8fafc}.subject{background:#f8fafc;border-color:#e2e8f0}
+.columnhead h2{font-size:22px}.clear-inline{background:#f1f5f9;color:#475569;border-color:#e2e8f0}.clear-inline:hover{background:#e2e8f0}
+@media(max-width:600px){.classic-header-inner{padding:14px 16px}.classic-status{margin-left:53px}}
+</style></head><body>
+<header class="classic-header"><div class="classic-header-inner"><div class="classic-brand"><div class="classic-logo">SE</div><div><h1>Swift Equity Solutions <span>— Outreach Template Hub</span></h1><p>Personalize, preview, and send your outreach templates.</p></div></div><span class="classic-status"><i></i> Live Sync Active</span></div></header>
+<section class="workspace" aria-label="Outreach personalization"><div class="glass"><div class="fields"><div class="field"><label for="sellerName" id="nameLabel">Seller Name</label><input id="sellerName" placeholder="e.g., John" autocomplete="off"></div><div class="field"><label for="propertyAddress">Property Address</label><input id="propertyAddress" placeholder="123 Main St, Detroit, MI"></div><div class="field"><div class="labelrow"><label for="offerAmount">Offer Amount (Optional)</label><label class="include"><input type="checkbox" id="includeOfferToggle" checked> Include</label></div><div class="money"><span>$</span><input id="offerAmount" inputmode="numeric" placeholder="125,000"></div></div><div class="field"><label for="customNote">Additional Note / Detail</label><input id="customNote" placeholder="Closing in 30 days, as-is"></div></div><div class="lower"><div class="field"><label for="sellerPhone" id="phoneLabel">Seller phone · Open in Messages</label><input id="sellerPhone" type="tel" placeholder="(717) 555-0123"></div><div class="field"><label for="sellerEmail" id="emailLabel">Seller email · Open in Mail</label><input id="sellerEmail" type="email" placeholder="seller@example.com"></div></div><div id="brokerageWrap" class="field hidden" style="margin-top:12px"><label for="brokerage">Brokerage</label><input id="brokerage" placeholder="Agent's brokerage"></div><div class="toolbar"><button type="button" class="clear clear-inline" id="clearInputsBtn">↺ Clear Fields</button><nav id="motivationTabs" class="tabs" aria-label="Outreach categories"></nav><div class="views" role="group" aria-label="Template view"><button class="view active" data-view="both">▦ Both</button><button class="view" data-view="sms">▤ SMS Only</button><button class="view" data-view="email">✉ Email Only</button></div></div></div></section>
+<main><div class="legend"><div><span class="var-pill">Filled field</span> Auto-replaced & highlighted &nbsp; <span class="var-pill-empty">[Placeholder]</span> Empty fallback</div><div>Tip: Edit any card to personalize its original template.</div></div><div class="columns" id="templatesContainer"><section class="column" id="smsColumn"><div class="columnhead"><h2>💬 SMS / Text Templates</h2><span class="count">3 variations</span></div><div class="list" id="smsList"></div></section><section class="column" id="emailColumn"><div class="columnhead"><h2>✉️ Email Templates</h2><span class="count">3 variations</span></div><div class="list" id="emailList"></div></section></div></main><footer>© Swift Equity Solutions LLC · All rights reserved · Offer defaults: Our purchase contract · Preferred title company · Close within 30 days</footer><div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script>
+const EMAIL_SIGNATURE = `Best regards,
 Wilkens B. Branche
 Real Estate Investor
 Swift Equity Solutions LLC
@@ -258,7 +45,8 @@ Swift Equity Solutions LLC
             { id: 'pre_foreclosure', label: 'Pre-Foreclosure', emoji: '⚠️' },
             { id: 'expired', label: 'Expired Listing', emoji: '📉' },
             { id: 'vacant_cant_rent', label: "Vacant / Can't Rent", emoji: '🏚️' },
-            { id: 'general_cash', label: 'General / Cash Offer', emoji: '💰' }
+            { id: 'general_cash', label: 'General / Cash Offer', emoji: '💰' },
+            { id: 'agent_outreach', label: 'Agent Outreach', emoji: '🤝' }
         ];
 
         const TEMPLATES = {
@@ -715,424 +503,50 @@ ${EMAIL_SIGNATURE}`
             }
         };
 
-        // App State
-        let activeCategory = 'tired_landlord';
-        let activeView = 'both';
-        let saved = {};
-        try { saved = JSON.parse(localStorage.getItem('swiftHubEdits')) || {}; } catch (e) {}
-        const customEdits = saved;
-        function saveEdits() {
-            try { localStorage.setItem('swiftHubEdits', JSON.stringify(customEdits)); }
-            catch (e) { showToast('This browser could not save your edit'); }
-        }
-        // Store user edits per template ID: { [id]: { subject?, body } }
-        const editingState = {}; // Store whether a card is in edit mode
+        
+TEMPLATES.agent_outreach = {
+ sms: [
+  {id:'agent_sms_1',title:'New Deal Alert',tag:'New Deal',body:`Hi {{AGENT_NAME}}, I have a deal at {{ADDRESS}} that may fit your buyers at {{BROKERAGE}}. Happy to share the details and discuss a potential fit. {{NOTE_SENTENCE}}\n\n${SMS_SIGNOFF}`},
+  {id:'agent_sms_2',title:'Pocket Listing Inquiry',tag:'Off-Market',body:`Hi {{AGENT_NAME}}, this is Wilkens with Swift Equity Solutions. Are you seeing any off-market or pocket listings through {{BROKERAGE}} that could work for a cash buyer? I'd love to connect.\n\n${SMS_SIGNOFF}`},
+  {id:'agent_sms_3',title:'Partner Follow-Up',tag:'JV / Referral',body:`Hey {{AGENT_NAME}}, checking back in! Swift Equity Solutions buys properties as-is and is open to JV or referral conversations where appropriate. If you have a deal or buyer to connect, let's talk. {{NOTE_SENTENCE}}\n\n${SMS_SIGNOFF}`}
+ ],
+ email: [
+  {id:'agent_em_1',title:'New Deal Introduction',tag:'New Deal',subject:`New opportunity at {{ADDRESS}} for {{BROKERAGE}}`,body:`Hi {{AGENT_NAME}},
+I have a deal at {{ADDRESS}} and wanted to put it on your radar in case it fits one of your active buyers.
+Swift Equity Solutions LLC works with investors and real estate professionals on straightforward transactions. I'd be glad to share the property details, timeline, and next steps. {{NOTE_BLOCK}}
+Would you like me to send over more information?
+${EMAIL_SIGNATURE}`},
+  {id:'agent_em_2',title:'Off-Market Inventory',tag:'Off-Market',subject:`Looking for off-market opportunities with {{BROKERAGE}}`,body:`Hi {{AGENT_NAME}},
+I'm Wilkens B. Branche with Swift Equity Solutions LLC. We are actively looking for properties we can purchase as-is and wanted to ask whether you have any off-market or pocket listings that might be a fit.
+We value clear communication and can review opportunities quickly. If something comes to mind, I'd welcome the chance to discuss it. {{NOTE_BLOCK}}
+Are you open to a quick introduction this week?
+${EMAIL_SIGNATURE}`},
+  {id:'agent_em_3',title:'Partnership Check-In',tag:'JV / Referral',subject:`Cash buyer and potential JV / referral partner`,body:`Hi {{AGENT_NAME}},
+I wanted to introduce Swift Equity Solutions LLC as a cash buyer and potential JV or referral partner for opportunities that make sense for both sides.
+If you or your team at {{BROKERAGE}} come across properties that need a direct, as-is buyer, I'd be happy to review them. We can also discuss compliant referral or collaboration arrangements where appropriate. {{NOTE_BLOCK}}
+No pressure at all. I'd love to stay connected and learn what kinds of deals you're working on.
+${EMAIL_SIGNATURE}`}
+ ]
+};
 
-        // DOM Refs
-        const sellerNameInput = document.getElementById('sellerName');
-        const propertyAddressInput = document.getElementById('propertyAddress');
-        const offerAmountInput = document.getElementById('offerAmount');
-        const includeOfferToggle = document.getElementById('includeOfferToggle');
-        const customNoteInput = document.getElementById('customNote');
-        const motivationTabsEl = document.getElementById('motivationTabs');
-        const smsListEl = document.getElementById('smsList');
-        const emailListEl = document.getElementById('emailList');
-        const smsColumn = document.getElementById('smsColumn');
-        const emailColumn = document.getElementById('emailColumn');
-        const clearInputsBtn = document.getElementById('clearInputsBtn');
-        const toastEl = document.getElementById('toast');
-        const toastMessageEl = document.getElementById('toastMessage');
-
-        // Currency formatter for offer input
-        function formatCurrencyInput(value) {
-            const digits = value.replace(/[^0-9]/g, '');
-            if (!digits) return '';
-            return Number(digits).toLocaleString('en-US');
-        }
-
-        offerAmountInput.addEventListener('input', (e) => {
-            const formatted = formatCurrencyInput(e.target.value);
-            e.target.value = formatted;
-            renderTemplates();
-        });
-
-        [sellerNameInput, propertyAddressInput, customNoteInput].forEach(el => {
-            el.addEventListener('input', renderTemplates);
-        });
-        includeOfferToggle.addEventListener('change', renderTemplates);
-
-        clearInputsBtn.addEventListener('click', () => {
-            sellerNameInput.value = '';
-            propertyAddressInput.value = '';
-            offerAmountInput.value = '';
-            customNoteInput.value = '';
-            document.getElementById('sellerPhone').value = '';
-            document.getElementById('sellerEmail').value = '';
-            includeOfferToggle.checked = true;
-            renderTemplates();
-            showToast('All fields cleared');
-        });
-
-        // View Toggle
-        document.querySelectorAll('.view-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                activeView = btn.dataset.view;
-                document.querySelectorAll('.view-btn').forEach(b => {
-                    b.classList.remove('bg-white', 'text-blue-800', 'shadow-sm');
-                    b.classList.add('text-slate-600');
-                });
-                btn.classList.add('bg-white', 'text-blue-800', 'shadow-sm');
-                btn.classList.remove('text-slate-600');
-
-                if (activeView === 'both') {
-                    smsColumn.classList.remove('hidden', 'lg:col-span-12');
-                    smsColumn.classList.add('lg:col-span-5');
-                    emailColumn.classList.remove('hidden', 'lg:col-span-12');
-                    emailColumn.classList.add('lg:col-span-7');
-                } else if (activeView === 'sms') {
-                    smsColumn.classList.remove('hidden', 'lg:col-span-5');
-                    smsColumn.classList.add('lg:col-span-12');
-                    emailColumn.classList.add('hidden');
-                } else {
-                    emailColumn.classList.remove('hidden', 'lg:col-span-7');
-                    emailColumn.classList.add('lg:col-span-12');
-                    smsColumn.classList.add('hidden');
-                }
-            });
-        });
-
-        // Escape HTML safely for preview highlighting
-        function escapeHtml(str) {
-            return str
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        // Get variable values
-        function getVars() {
-            const rawName = sellerNameInput.value.trim();
-            const rawAddr = propertyAddressInput.value.trim();
-            const rawOffer = offerAmountInput.value.trim();
-            const useOffer = includeOfferToggle.checked && rawOffer.length > 0;
-            const rawNote = customNoteInput.value.trim();
-
-            return {
-                name: { value: rawName || 'there', filled: !!rawName, fallback: '[Seller Name]' },
-                address: { value: rawAddr || 'your property', filled: !!rawAddr, fallback: '[Property Address]' },
-                offerSms: {
-                    value: useOffer ? `$${rawOffer}` : 'a fair cash price',
-                    filled: useOffer
-                },
-                offerEmail: {
-                    value: useOffer ? `$${rawOffer}` : 'a fair, competitive cash offer',
-                    filled: useOffer
-                },
-                noteSentence: {
-                    value: rawNote ? rawNote : '',
-                    filled: !!rawNote
-                },
-                noteBlock: {
-                    value: rawNote ? `${rawNote} ` : '',
-                    filled: !!rawNote
-                }
-            };
-        }
-
-        // Replace placeholders for plain text (copying)
-        function hydratePlain(text) {
-            const v = getVars();
-            return text
-                .replace(/\{\{NAME\}\}/g, v.name.filled ? v.name.value : '[Seller Name]')
-                .replace(/\{\{ADDRESS\}\}/g, v.address.filled ? v.address.value : '[Property Address]')
-                .replace(/\{\{OFFER_SMS\}\}/g, v.offerSms.value)
-                .replace(/\{\{OFFER_EMAIL\}\}/g, v.offerEmail.value)
-                .replace(/\{\{NOTE_SENTENCE\}\}/g, v.noteSentence.filled ? v.noteSentence.value : '')
-                .replace(/\{\{NOTE_BLOCK\}\}/g, v.noteBlock.filled ? `${v.noteBlock.value}\n\n` : '')
-                .replace(/\n{3,}/g, '\n\n')
-                .trim();
-        }
-
-        // Replace placeholders with highlighted HTML pills for preview
-        function hydrateHtml(text) {
-            const v = getVars();
-            let html = escapeHtml(text);
-
-            const makePill = (val, filled) =>
-                `<span class="${filled ? 'var-pill' : 'var-pill-empty'}">${escapeHtml(val)}</span>`;
-
-            html = html
-                .replace(/\{\{NAME\}\}/g, makePill(v.name.filled ? v.name.value : '[Seller Name]', v.name.filled))
-                .replace(/\{\{ADDRESS\}\}/g, makePill(v.address.filled ? v.address.value : '[Property Address]', v.address.filled))
-                .replace(/\{\{OFFER_SMS\}\}/g, makePill(v.offerSms.value, v.offerSms.filled))
-                .replace(/\{\{OFFER_EMAIL\}\}/g, makePill(v.offerEmail.value, v.offerEmail.filled))
-                .replace(/\{\{NOTE_SENTENCE\}\}/g, v.noteSentence.filled ? makePill(v.noteSentence.value, true) : '')
-                .replace(/\{\{NOTE_BLOCK\}\}/g, v.noteBlock.filled ? `${makePill(v.noteBlock.value.trim(), true)}\n\n` : '');
-
-            // Clean up excessive blank lines
-            html = html.replace(/\n{3,}/g, '\n\n').trim();
-            return html.replace(/\n/g, '<br>');
-        }
-
-        // Copy helper using execCommand for iframe compatibility
-        function copyText(text, label = 'Copied to clipboard!') {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.left = '-9999px';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                showToast(document.execCommand('copy') ? label : 'Could not copy. Select the text and copy it by hand.');
-            } catch (err) {
-                showToast('Could not copy automatically');
-            }
-            document.body.removeChild(textarea);
-        }
-
-        let toastTimer;
-        function showToast(msg) {
-            toastMessageEl.textContent = msg;
-            toastEl.classList.remove('hidden');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toastEl.classList.add('hidden');
-            }, 3500);
-        }
-
-        // Render Motivation Tabs
-        function renderTabs() {
-            motivationTabsEl.innerHTML = CATEGORIES.map(cat => {
-                const isActive = cat.id === activeCategory;
-                return `
-                    <button
-                        data-cat="${cat.id}"
-                        class="cat-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border ${
-                            isActive
-                                ? 'bg-blue-800 text-white border-blue-800 shadow-sm'
-                                : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-blue-800 hover:bg-blue-50/50'
-                        }">
-                        <span>${cat.emoji}</span>
-                        <span>${cat.label}</span>
-                    </button>
-                `;
-            }).join('');
-
-            motivationTabsEl.querySelectorAll('.cat-tab').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    activeCategory = btn.dataset.cat;
-                    renderTabs();
-                    renderTemplates();
-                });
-            });
-        }
-
-        // Render SMS & Email Template Cards
-        function renderTemplates() {
-            const data = TEMPLATES[activeCategory];
-
-            // SMS Cards
-            smsListEl.innerHTML = data.sms.map(tpl => {
-                const edit = customEdits[tpl.id];
-                const rawBody = edit ? edit.body : tpl.body;
-                const isEditing = !!editingState[tpl.id];
-                const isModified = !!edit;
-
-                return `
-                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
-                        <div class="px-4 py-2.5 bg-slate-50/80 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="font-semibold text-sm text-slate-900 truncate">${tpl.title}</span>
-                                <span class="text-[10px] font-semibold uppercase tracking-wide bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded">${tpl.tag}</span>
-                                ${isModified ? '<span class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Edited</span>' : ''}
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                ${isModified ? `<button data-reset="${tpl.id}" class="text-[11px] font-medium text-slate-500 hover:text-rose-600 px-2 py-1 rounded transition">Reset</button>` : ''}
-                                <button data-toggle-edit="${tpl.id}" class="text-[11px] font-medium text-slate-600 hover:text-blue-800 bg-white border border-slate-200 hover:border-blue-300 px-2 py-1 rounded-md transition">
-                                    ${isEditing ? 'Done' : 'Edit'}
-                                </button>
-                                <button data-send-sms="${tpl.id}" class="text-xs font-semibold text-slate-800 bg-amber-300 hover:bg-amber-400 px-3 py-1.5 rounded-lg">Open in Messages</button>
-                                <button data-copy-sms="${tpl.id}" class="inline-flex items-center gap-1 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-lg shadow-sm transition active:scale-95">
-                                    Copy SMS
-                                </button>
-                            </div>
-                        </div>
-                        <div class="p-4">
-                            ${isEditing
-                                ? `<textarea data-edit-body="${tpl.id}" rows="5" class="w-full rounded-lg border border-blue-300 bg-blue-50/20 p-2.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-200">${escapeHtml(rawBody)}</textarea>
-                                   <p class="text-[11px] text-slate-400 mt-1.5">Keep {{NAME}}, {{ADDRESS}}, {{OFFER_SMS}}, {{NOTE_SENTENCE}} for live sync.</p>`
-                                : `<div class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${hydrateHtml(rawBody)}</div><p class="text-xs text-slate-500 mt-2">${hydratePlain(rawBody).length} characters</p>`
-                            }
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            // Email Cards
-            emailListEl.innerHTML = data.email.map(tpl => {
-                const edit = customEdits[tpl.id];
-                const rawSubject = edit && edit.subject !== undefined ? edit.subject : tpl.subject;
-                const rawBody = edit && edit.body !== undefined ? edit.body : tpl.body;
-                const isEditing = !!editingState[tpl.id];
-                const isModified = !!edit;
-
-                return `
-                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
-                        <div class="px-4 py-2.5 bg-slate-50/80 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="font-semibold text-sm text-slate-900 truncate">${tpl.title}</span>
-                                <span class="text-[10px] font-semibold uppercase tracking-wide bg-blue-50 text-blue-800 border border-blue-200 px-1.5 py-0.5 rounded">${tpl.tag}</span>
-                                ${isModified ? '<span class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Edited</span>' : ''}
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                ${isModified ? `<button data-reset="${tpl.id}" class="text-[11px] font-medium text-slate-500 hover:text-rose-600 px-2 py-1 rounded transition">Reset</button>` : ''}
-                                <button data-toggle-edit="${tpl.id}" class="text-[11px] font-medium text-slate-600 hover:text-blue-800 bg-white border border-slate-200 hover:border-blue-300 px-2 py-1 rounded-md transition">
-                                    ${isEditing ? 'Done' : 'Edit'}
-                                </button>
-                                <button data-copy-subject="${tpl.id}" class="text-xs font-semibold text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1.5 rounded-lg transition active:scale-95">
-                                    Copy Subject
-                                </button>
-                                <button data-send-email="${tpl.id}" class="text-xs font-semibold text-slate-800 bg-amber-300 hover:bg-amber-400 px-3 py-1.5 rounded-lg">Open in Mail</button>
-                                <button data-copy-email="${tpl.id}" class="inline-flex items-center gap-1 text-xs font-semibold text-white bg-blue-800 hover:bg-blue-900 px-3 py-1.5 rounded-lg shadow-sm transition active:scale-95">
-                                    Copy Body
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="p-4 flex flex-col gap-3">
-                            <!-- Subject Line -->
-                            <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex items-center gap-2">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Subject:</span>
-                                ${isEditing
-                                    ? `<input data-edit-subject="${tpl.id}" type="text" value="${escapeHtml(rawSubject)}" class="w-full bg-white border border-blue-300 rounded px-2 py-1 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-200">`
-                                    : `<div class="text-sm font-medium text-slate-900 truncate">${hydrateHtml(rawSubject)}</div>`
-                                }
-                            </div>
-
-                            <!-- Email Body -->
-                            ${isEditing
-                                ? `<textarea data-edit-body="${tpl.id}" rows="10" class="w-full rounded-lg border border-blue-300 bg-blue-50/20 p-3 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-200">${escapeHtml(rawBody)}</textarea>
-                                   <p class="text-[11px] text-slate-400">Keep {{NAME}}, {{ADDRESS}}, {{OFFER_EMAIL}}, {{NOTE_BLOCK}} for live sync.</p>`
-                                : `<div class="text-sm text-slate-700 leading-relaxed">${hydrateHtml(rawBody)}</div>`
-                            }
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            bindCardActions();
-        }
-
-        // Bind events on dynamically rendered cards
-        function bindCardActions() {
-            const allTemplates = [...TEMPLATES[activeCategory].sms, ...TEMPLATES[activeCategory].email];
-            const findTpl = id => allTemplates.find(t => t.id === id);
-
-            document.querySelectorAll('[data-copy-sms]').forEach(btn => {
-                btn.onclick = () => {
-                    const id = btn.dataset.copySms;
-                    const tpl = findTpl(id);
-                    const raw = customEdits[id]?.body ?? tpl.body;
-                    copyText(hydratePlain(raw), 'SMS copied to clipboard!');
-                };
-            });
-
-            document.querySelectorAll('[data-copy-subject]').forEach(btn => {
-                btn.onclick = () => {
-                    const id = btn.dataset.copySubject;
-                    const tpl = findTpl(id);
-                    const raw = customEdits[id]?.subject ?? tpl.subject;
-                    copyText(hydratePlain(raw), 'Subject line copied!');
-                };
-            });
-
-            document.querySelectorAll('[data-copy-email]').forEach(btn => {
-                btn.onclick = () => {
-                    const id = btn.dataset.copyEmail;
-                    const tpl = findTpl(id);
-                    const raw = customEdits[id]?.body ?? tpl.body;
-                    copyText(hydratePlain(raw), 'Email body copied!');
-                };
-            });
-
-            document.querySelectorAll('[data-toggle-edit]').forEach(btn => {
-                btn.onclick = () => {
-                    const id = btn.dataset.toggleEdit;
-                    editingState[id] = !editingState[id];
-                    renderTemplates();
-                };
-            });
-
-            document.querySelectorAll('[data-reset]').forEach(btn => {
-                btn.onclick = () => {
-                    const id = btn.dataset.reset;
-                    delete customEdits[id];
-                    saveEdits();
-                    editingState[id] = false;
-                    renderTemplates();
-                    showToast('Template reset to default');
-                };
-            });
-
-            document.querySelectorAll('[data-edit-body]').forEach(el => {
-                el.oninput = () => {
-                    const id = el.dataset.editBody;
-                    const tpl = findTpl(id);
-                    if (!customEdits[id]) {
-                        customEdits[id] = { body: tpl.body, ...(tpl.subject !== undefined ? { subject: tpl.subject } : {}) };
-                    }
-                    customEdits[id].body = el.value;
-                    saveEdits();
-                };
-            });
-
-            document.querySelectorAll('[data-edit-subject]').forEach(el => {
-                el.oninput = () => {
-                    const id = el.dataset.editSubject;
-                    const tpl = findTpl(id);
-                    if (!customEdits[id]) {
-                        customEdits[id] = { body: tpl.body, subject: tpl.subject };
-                    }
-                    customEdits[id].subject = el.value;
-                    saveEdits();
-                };
-            });
-        }
-
-        // First click warns about blank name/address; second click goes ahead
-        let armed = null;
-        document.addEventListener('click', e => {
-            const btn = e.target.closest('[data-copy-sms],[data-copy-email],[data-copy-subject],[data-send-sms],[data-send-email]');
-            if (!btn) return;
-            const d = btn.dataset;
-            const id = d.copySms || d.copyEmail || d.copySubject || d.sendSms || d.sendEmail;
-            const data = TEMPLATES[activeCategory];
-            const tpl = [...data.sms, ...data.email].find(t => t.id === id);
-            const body = customEdits[id]?.body ?? tpl.body;
-            const subject = customEdits[id]?.subject ?? tpl.subject ?? '';
-            const text = hydratePlain(d.copySubject ? subject : (d.sendEmail ? subject + '\n' + body : body));
-            const key = btn.outerHTML;
-            if (/\[(Seller Name|Property Address)\]/.test(text) && armed !== key) {
-                e.stopPropagation();
-                armed = key;
-                showToast('Name or address is blank. Click again to continue anyway.');
-                return;
-            }
-            armed = null;
-            const enc = t => encodeURIComponent(t.replace(/\n/g, '\r\n'));
-            if (d.sendSms) {
-                const phone = document.getElementById('sellerPhone').value.replace(/[^0-9+]/g, '');
-                location.href = `sms:${phone}?&body=${enc(hydratePlain(body))}`;
-            } else if (d.sendEmail) {
-                const to = encodeURIComponent(document.getElementById('sellerEmail').value.trim()).replace('%40', '@');
-                location.href = `mailto:${to}?subject=${enc(hydratePlain(subject))}&body=${enc(hydratePlain(body))}`;
-            }
-        }, true);
-
-        // Initialize
-        renderTabs();
-        renderTemplates();
-    </script>
-</body>
-</html>
+const $=id=>document.getElementById(id);
+let activeCategory='tired_landlord',activeView='both',armed=null,toastTimer;
+let customEdits={};try{customEdits=JSON.parse(localStorage.getItem('swiftHubEdits'))||{}}catch(e){}
+const editingState={};
+function saveEdits(){try{localStorage.setItem('swiftHubEdits',JSON.stringify(customEdits))}catch(e){toast('Edits could not be saved in this browser')}}
+function toast(message){$('toast').textContent='✓  '+message;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3200)}
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function vars(){const name=$('sellerName').value.trim(),address=$('propertyAddress').value.trim(),offer=$('offerAmount').value.trim(),note=$('customNote').value.trim(),brokerage=$('brokerage').value.trim(),hasOffer=$('includeOfferToggle').checked&&!!offer;return {NAME:[name||'[Seller Name]',!!name],AGENT_NAME:[name||'[Agent Name]',!!name],BROKERAGE:[brokerage||'[Brokerage]',!!brokerage],ADDRESS:[address||'[Property Address]',!!address],OFFER_SMS:[hasOffer?'$'+offer:'a fair cash price',hasOffer],OFFER_EMAIL:[hasOffer?'$'+offer:'a fair, competitive cash offer',hasOffer],NOTE_SENTENCE:[note,!!note],NOTE_BLOCK:[note?note+' \n\n':'',!!note]}}
+function hydrate(text,html=false){const v=vars();let result='',last=0;const re=/\{\{(NAME|AGENT_NAME|BROKERAGE|ADDRESS|OFFER_SMS|OFFER_EMAIL|NOTE_SENTENCE|NOTE_BLOCK)\}\}/g;for(const m of String(text).matchAll(re)){result+=html?esc(text.slice(last,m.index)):text.slice(last,m.index);const [value,filled]=v[m[1]];result+=html?(value?'<span class="'+(filled?'var-pill':'var-pill-empty')+'">'+esc(value.trim())+'</span>'+ (m[1]==='NOTE_BLOCK'?'\n\n':''):'') :value;last=m.index+m[0].length}result+=html?esc(text.slice(last)):text.slice(last);return result.replace(/\n{3,}/g,'\n\n').trim()}
+function renderTabs(){$('motivationTabs').innerHTML=CATEGORIES.map(c=>`<button type="button" class="tab ${c.id===activeCategory?'active':''}" data-cat="${c.id}" aria-pressed="${c.id===activeCategory}">${c.emoji} ${esc(c.label)}</button>`).join('');const agent=activeCategory==='agent_outreach';$('nameLabel').textContent=agent?'Agent Name':'Seller Name';$('phoneLabel').textContent=(agent?'Agent':'Seller')+' phone · Open in Messages';$('emailLabel').textContent=(agent?'Agent':'Seller')+' email · Open in Mail';$('sellerName').placeholder=agent?'e.g., Alex':'e.g., John';$('brokerageWrap').classList.toggle('hidden',!agent)}
+function getRaw(t){const e=customEdits[t.id]||{};return {body:e.body??t.body,subject:e.subject??t.subject??''}}
+function card(t,channel){const {body,subject}=getRaw(t),editing=!!editingState[t.id],modified=!!customEdits[t.id],sms=channel==='sms',plain=hydrate(body),length=[...plain].length,ascii=/^[\x00-\x7F]*$/.test(plain),single=ascii?160:70,multi=ascii?153:67,segments=length<=single?1:Math.ceil(length/multi);return `<article class="card ${sms?'sms':'email'}" data-card="${t.id}"><div class="cardtop"><div class="titleline"><strong>${esc(t.title)}</strong><span class="badge">${esc(t.tag)}</span>${modified?'<span class="badge edited">Edited</span>':''}</div><div class="actions">${modified?`<button class="action" data-action="reset" data-id="${t.id}">↺ Reset</button>`:''}<button class="action" data-action="edit" data-id="${t.id}">${editing?'✓ Done':'✎ Edit'}</button>${sms?`<button class="action gold" data-action="send-sms" data-id="${t.id}">↗ Open in Messages</button><button class="action primary" data-action="copy-sms" data-id="${t.id}">⧉ Copy SMS</button>`:`<button class="action" data-action="copy-subject" data-id="${t.id}">⧉ Copy Subject</button><button class="action gold" data-action="send-email" data-id="${t.id}">↗ Open in Mail</button><button class="action primary" data-action="copy-email" data-id="${t.id}">⧉ Copy Body</button>`}</div></div><div class="cardbody">${sms?'':`<div class="subject"><small>SUBJECT LINE</small>${editing?`<input class="editor" aria-label="Edit subject" data-field="subject" data-id="${t.id}" value="${esc(subject)}">`:`<div class="preview">${hydrate(subject,true)}</div>`}</div>`}${editing?`<textarea class="editor" rows="${sms?7:13}" aria-label="Edit message body" data-field="body" data-id="${t.id}">${esc(body)}</textarea><div class="metrics">Use {{NAME}}, {{AGENT_NAME}}, {{BROKERAGE}} and other placeholders for live personalization.</div>`:`<div class="preview">${hydrate(body,true)}</div>`}${sms?`<div class="metrics"><span data-count="${t.id}">${length} characters</span><span class="segment" data-segments="${t.id}">${segments} SMS segment${segments===1?'':'s'} · ${ascii?'GSM-7 estimate':'Unicode estimate'}</span></div>`:''}</div></article>`}
+function render(){const data=TEMPLATES[activeCategory];$('smsList').innerHTML=data.sms.map(t=>card(t,'sms')).join('');$('emailList').innerHTML=data.email.map(t=>card(t,'email')).join('');$('smsColumn').classList.toggle('hidden',activeView==='email');$('emailColumn').classList.toggle('hidden',activeView==='sms');$('templatesContainer').style.gridTemplateColumns=activeView==='both'?'':'1fr';document.querySelectorAll('.view').forEach(b=>{b.classList.toggle('active',b.dataset.view===activeView);b.setAttribute('aria-pressed',String(b.dataset.view===activeView))})}
+function lookup(id){return [...TEMPLATES[activeCategory].sms,...TEMPLATES[activeCategory].email].find(t=>t.id===id)}
+async function copy(text,label){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);toast(label);return}}catch(e){}const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();toast(ok?label:'Copy unavailable. Select the preview text manually.')}
+function action(button){const id=button.dataset.id,act=button.dataset.action,t=lookup(id);if(!t)return;if(act==='reset'){delete customEdits[id];delete editingState[id];saveEdits();render();toast('Template reset to default');return}if(act==='edit'){editingState[id]=!editingState[id];render();return}const {body,subject}=getRaw(t),isSubject=act==='copy-subject',text=hydrate(isSubject?subject:body),warningText=act==='send-email'?hydrate(subject)+'\n'+hydrate(body):text,key=id+':'+act;const missing=/\[(Seller Name|Agent Name|Property Address|Brokerage)\]/.test(warningText);if(missing&&armed!==key){armed=key;toast('Name or address is blank. Click again to continue anyway.');return}armed=null;if(act==='copy-sms'||act==='copy-email'||isSubject){copy(text,isSubject?'Subject line copied!':act==='copy-sms'?'SMS copied to clipboard!':'Email body copied!');return}const enc=s=>encodeURIComponent(s.replace(/\n/g,'\r\n'));if(act==='send-sms'){const phone=$('sellerPhone').value.replace(/[^0-9+]/g,'');location.href=`sms:${phone}?&body=${enc(hydrate(body))}`}else if(act==='send-email'){const to=$('sellerEmail').value.trim();location.href=`mailto:${encodeURIComponent(to)}?subject=${enc(hydrate(subject))}&body=${enc(hydrate(body))}`}}
+document.addEventListener('click',e=>{const cat=e.target.closest('[data-cat]');if(cat){activeCategory=cat.dataset.cat;armed=null;renderTabs();render();return}const view=e.target.closest('[data-view]');if(view){activeView=view.dataset.view;render();return}const btn=e.target.closest('[data-action]');if(btn)action(btn)});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.field){const t=lookup(el.dataset.id);if(!t)return;customEdits[t.id]??={body:t.body,...(t.subject!==undefined?{subject:t.subject}:{})};customEdits[t.id][el.dataset.field]=el.value;saveEdits();if(el.dataset.field==='body'){const count=document.querySelector(`[data-count="${t.id}"]`);if(count)count.textContent=hydrate(el.value).length+' characters'}return}if(['sellerName','propertyAddress','offerAmount','customNote','brokerage'].includes(el.id)){if(el.id==='offerAmount'){const digits=el.value.replace(/\D/g,'');el.value=digits?digits.replace(/\B(?=(\d{3})+(?!\d))/g,','):''}if(!document.querySelector('.editor:focus'))render();else refreshNonEditing()}});
+function refreshNonEditing(){document.querySelectorAll('.card').forEach(el=>{if(el.querySelector('.editor'))return;const t=lookup(el.dataset.card);if(!t)return;const next=document.createElement('div');next.innerHTML=card(t,t.subject===undefined?'sms':'email');el.replaceWith(next.firstElementChild)})}
+$('includeOfferToggle').addEventListener('change',()=>{refreshNonEditing()});$('clearInputsBtn').addEventListener('click',()=>{['sellerName','propertyAddress','offerAmount','customNote','sellerPhone','sellerEmail','brokerage'].forEach(id=>$(id).value='');$('includeOfferToggle').checked=true;render();toast('All fields cleared')});renderTabs();render();
+</script></body></html>
